@@ -97,9 +97,9 @@ Desv. estándar: 62.26
 
 ## Resumen del proceso PSP0
 
-* **Tiempo planeado:** 300 minutos (5.0 horas).
-* **Tiempo real registrado:** 334 minutos (5.56 horas).
-* **Error de estimación global:** +11.3 %.
+* **Tiempo planeado:** 600 minutos (10 h 00 min).
+* **Tiempo real registrado:** 361 minutos (6 h 01 min).
+* **Error de estimación global:** -40 % (sobreestimación de 239 minutos).
 * **Líneas de código nuevo (LOC):** 138 líneas efectivas en producción (sin líneas vacías ni comentarios).
-* **Defectos registrados:** 9 defectos detectados y corregidos entre diseño, compilación y pruebas.
-* **Propuesta de mejora (PIP 1):** Codificar con el pseudocódigo a la vista y adelantar pruebas manuales por consola desde la primera compilación limpia.
+* **Defectos registrados:** 5 defectos detectados y corregidos entre revisión de código, compilación y pruebas.
+* **Propuesta de mejora (PIP 1):** Ajustar las estimaciones por fase usando los tiempos reales del Programa 1 y verificar cultura invariante y casos límite (`n < 2`) en la revisión de código.

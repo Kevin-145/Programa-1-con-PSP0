@@ -62,4 +62,13 @@ Los tres conjuntos de prueba oficiales del kit arrojaron concordancia exacta con
 * **Control de excepciones:** En ningún escenario de error se imprimieron trazas de pila (stack traces) ni valores indefinidos como `NaN` o `Infinity`. Todos los mensajes de fallo iniciaron con el prefijo "ERROR:" y retornaron código de salida 1.
 * **Manejo de n < 2:** Cuando el archivo contiene un solo registro, la media se calcula normalmente (42.50) y en lugar de generar una división por cero en (n - 1), el sistema informa formalmente que la desviación estándar no está definida, retornando código de salida 0.
 
-La totalidad de los requisitos funcionales y no funcionales evaluados en pruebas manuales por consola quedaron satisfechos.
+## 5. Defectos detectados y corregidos durante las pruebas
+
+Durante la ejecución inicial de los casos borde `CP-13` y `CP-05` se registraron dos defectos en PSP Tracker (11 min de reparación sobre los 48 min totales de la fase de Pruebas). El registro completo del proyecto está en [registro_defectos.md](../postmortem/registro_defectos.md).
+
+| # | Fecha detección | Hora | Tipo (Estándar PSP) | Fase de inyección | Fase de remoción | Reparación (min) | Defecto origen (Fix Ref.) | Descripción del defecto | Solución aplicada |
+|---:|---|---|---|---|---|---:|---|---|---|
+| 4 | 19/11/2026 | 17:18 | `70 · Datos` | Código | Pruebas | 6 | `— Ninguno —` | En el método `Convertir` de `LectorArchivoNumeros` (`src/Programa1.Estadistica/Infraestructura/LectorArchivoNumeros.cs`), `double.TryParse` usaba la cultura regional del sistema (`es-CO`), interpretando `"15.0"` como `150`. | Se pasó `NumberStyles.Float` y `CultureInfo.InvariantCulture` a `double.TryParse` para exigir punto decimal sin depender de la configuración regional. |
+| 5 | 19/11/2026 | 17:29 | `60 · Chequeo` | Código | Pruebas | 5 | `— Ninguno —` | En el método `Calcular` de `CalculadoraEstadistica` (`src/Programa1.Estadistica/Dominio/CalculadoraEstadistica.cs`), se invocaba `DesviacionEstandar(datos)` sin verificar `datos.Cantidad >= MinimoParaDesviacion`, provocando una excepción con archivos de un solo dato. | Se agregó la condición ternaria `datos.Cantidad >= MinimoParaDesviacion` para asignar `null` a la desviación cuando `n < 2`. |
+
+Todos los requisitos funcionales y no funcionales evaluados en pruebas manuales por consola quedaron satisfechos tras las correcciones.
